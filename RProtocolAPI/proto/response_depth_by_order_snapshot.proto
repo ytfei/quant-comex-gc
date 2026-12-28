@@ -1,0 +1,26 @@
+
+package rti;
+
+message ResponseDepthByOrderSnapshot
+	{                       
+        enum TransactionType {
+	                      BUY  = 1;
+		              SELL = 2;
+	                     }
+              
+	required int32             template_id            = 154467;
+	repeated string            user_msg               = 132760;
+	repeated string            rq_handler_rp_code     = 132764;
+	repeated string            rp_code                = 132766;
+
+	optional string            exchange               = 110101;
+	optional string            symbol                 = 110100;
+	optional uint64            sequence_number        = 112002;
+
+	optional TransactionType   depth_side             = 153612;
+	optional double            depth_price            = 154405;
+	repeated int32             depth_size             = 154406;	// deprecated, use depth_size_64 instead
+	repeated uint64            depth_size_64          = 159009;
+	repeated uint64            depth_order_priority   = 153613;
+	repeated string            exchange_order_id      = 149238;
+	}

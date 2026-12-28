@@ -1,0 +1,25 @@
+
+package rti;
+
+message RequestCreateUserDefinedSpread
+	{                                
+	required int32    template_id                           = 154467;
+	repeated string   user_msg                              = 132760;
+
+	optional string   fcm_id                                = 154013;
+	optional string   ib_id                                 = 154014;
+	optional string   account_id                            = 154008;
+
+	optional string   trade_exchange                        = 112021;
+	optional string   trade_route                           = 112016;
+
+	optional string   manual_or_auto                        = 154710;	// M (Manual) or A (Algorithm)
+	optional string   strategy_type                         = 154139; 	// COMBO
+	
+	optional int32    number_of_legs                        = 154351;
+	
+        repeated string   strategy_leg_symbol                   = 154326;
+	repeated string   strategy_leg_session_group            = 154687;
+	repeated string   strategy_leg_instrument_type          = 154463;
+	repeated string   spread_ratio_component                = 154156;
+	}

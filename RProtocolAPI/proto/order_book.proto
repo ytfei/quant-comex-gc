@@ -1,0 +1,45 @@
+
+package rti;
+
+message OrderBook
+	{                                     
+	// below enum is just for reference only, not used in this message
+	enum PresenceBits {
+	                   BID    = 1;
+	                   ASK    = 2;
+                          }
+
+        enum UpdateType {
+	                 CLEAR_ORDER_BOOK   = 1;
+			 NO_BOOK            = 2;
+			 SNAPSHOT_IMAGE     = 3;
+			 BEGIN              = 4;
+		         MIDDLE             = 5;
+		         END                = 6;
+		         SOLO               = 7;
+                        }
+
+	required int32      template_id        = 154467;
+	optional string     symbol             = 110100;
+	optional string     exchange           = 110101;
+
+	optional uint32     presence_bits      = 149138;
+	optional UpdateType update_type        = 157608;
+
+	repeated double     bid_price          = 154282;
+	repeated int32      bid_size           = 154283;	// deprecated, use bid_size_64 instead
+	repeated uint64     bid_size_64        = 159004;	
+	repeated int32      bid_orders         = 154401;
+	repeated int32      impl_bid_size      = 154412;	// deprecated, use impl_bid_size_64 instead
+	repeated uint64     impl_bid_size_64   = 159005;
+
+	repeated double     ask_price          = 154284;
+	repeated int32      ask_size           = 154285;	// deprecated, use ask_size_64 instead
+	repeated uint64     ask_size_64        = 159006;
+	repeated int32      ask_orders         = 154402;
+	repeated int32      impl_ask_size      = 154415;	// deprecated, use impl_ask_size_64 instead
+	repeated uint64     impl_ask_size_64   = 159007;
+
+	optional int32      ssboe              = 150100;
+	optional int32      usecs              = 150101;
+	}

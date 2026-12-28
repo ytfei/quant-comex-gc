@@ -1,0 +1,14 @@
+
+package rti;
+
+message ResponseCreateUserDefinedSpread
+	{       
+	required int32    template_id  = 154467;
+	repeated string   user_msg     = 132760;
+	repeated string   rp_code      = 132766;
+
+	optional string   symbol       = 110100;
+
+	optional int32    ssboe        = 150100;
+	optional int32    usecs        = 150101;
+	}

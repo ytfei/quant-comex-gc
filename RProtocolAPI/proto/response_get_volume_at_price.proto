@@ -1,0 +1,20 @@
+
+package rti;
+
+message ResponseGetVolumeAtPrice
+	{       
+	required int32   template_id          = 154467;
+	repeated string  user_msg             = 132760;
+	repeated string  rq_handler_rp_code   = 132764;
+	repeated string  rp_code              = 132766;
+
+	optional string  symbol               = 110100;
+	optional string  exchange             = 110101;
+
+	repeated double  trade_price          = 100006;
+	repeated int32   volume_at_price      = 156980;		// deprecated, use volume_at_price_64 instead
+	repeated uint64  volume_at_price_64   = 159010;
+
+	optional int32   ssboe                = 150100;
+	optional int32   usecs                = 150101;
+	}	
